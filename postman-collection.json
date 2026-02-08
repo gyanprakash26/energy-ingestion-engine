@@ -1,0 +1,68 @@
+{
+  "info": {
+    "name": "Energy Ingestion Engine",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Ingest Meter Telemetry",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"meterId\": \"METER_001\",\n  \"kwhConsumedAc\": 50.5,\n  \"voltage\": 240.0,\n  \"timestamp\": \"2024-01-15T10:00:00Z\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/v1/telemetry/meter",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["v1", "telemetry", "meter"]
+        }
+      }
+    },
+    {
+      "name": "Ingest Vehicle Telemetry",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"vehicleId\": \"EV_001\",\n  \"soc\": 85.0,\n  \"kwhDeliveredDc\": 45.5,\n  \"batteryTemp\": 30.0,\n  \"timestamp\": \"2024-01-15T10:00:00Z\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/v1/telemetry/vehicle",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["v1", "telemetry", "vehicle"]
+        }
+      }
+    },
+    {
+      "name": "Get Vehicle Performance",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/v1/analytics/performance/EV_001",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["v1", "analytics", "performance", "EV_001"]
+        }
+      }
+    }
+  ]
+}
